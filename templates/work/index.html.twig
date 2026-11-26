@@ -1,12 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Création et refonte de sites web Brabant Wallon | Jphiweb{% endblock %}
+{% block title %}Création de site, e-commerce et refonte | Jphiweb{% endblock %}
 {% block metas %}
     <meta name="description"
-          content="Indépendant ou PME en Brabant Wallon ? Je vous accompagne dans la création, la refonte ou l'évolution de votre site web. Parlons de votre projet."/>
+          content="Site vitrine, e-commerce, refonte ou carte de visite numérique : je crée et fais évoluer le site des indépendants et PME. Parlons de votre projet."/>
 {% endblock %}
-{% block og_title %}Création et refonte de sites web Brabant Wallon | Jphiweb{% endblock %}
-{% block og_description %}Indépendant ou PME en Brabant Wallon ? Je vous accompagne dans la création, la refonte ou l'évolution de votre site web. Parlons de votre projet.{% endblock %}
+{% block og_title %}Création, refonte et présence en ligne pour indépendants et PME{% endblock %}
+{% block og_description %}Site vitrine, e-commerce, refonte ou carte de visite numérique : je crée et fais évoluer le site des indépendants et PME. Parlons de votre projet.{% endblock %}
+{% block og_image_alt %}Jean-Philippe Novitz, développeur web indépendant{% endblock %}
 
 {% block og_type %}website{% endblock %}
 {% block og_site_name %}Sites web pour artisans et indépendants - Court-Saint-Étienne{% endblock %}
@@ -26,14 +27,34 @@
         <div class="max-w-3xl mx-auto px-6 py-16 text-center">
 
             <h1 class="text-4xl lg:text-5xl font-bold text-base-content leading-tight mb-6">
-                Création et refonte de sites web en Brabant Wallon
+                Création, refonte et présence en ligne pour indépendants et PME
             </h1>
 
             <p class="text-base text-left text-base-content/60 leading-relaxed max-w-xl mx-auto mb-10">
-                Basé à Court-Saint-Etienne, j'accompagne les indépendants et PME du Brabant Wallon dans leurs projets
-                web, de la première présence en ligne jusqu'au développement sur mesure.
-                Que vous partiez de zéro ou souhaitiez faire évoluer un site existant, je vous propose une approche
-                adaptée à votre situation.
+                Vous avez besoin d'un premier site, d'une boutique en ligne ou d'un site qui fonctionne mieux que
+                l'actuel&nbsp;? Dans les trois cas, la question de départ est la même&nbsp;: qu'est-ce qui amènera des
+                clients à vous contacter&nbsp;?
+            </p>
+            <p class="text-base text-left text-base-content/60 leading-relaxed max-w-xl mx-auto mb-10">
+                Je suis Jean-Philippe Novitz, développeur web indépendant installé à Tangissart, à
+                Court-Saint-Étienne. Je travaille avec des artisans, des commerçants, des professions libérales et des
+                PME. Vous parlez directement à la personne qui conçoit et développe votre site, du premier échange à la
+                mise en ligne.
+            </p>
+            <p class="text-base text-left text-base-content/60 leading-relaxed max-w-xl mx-auto mb-10">
+                Les offres ci-dessous répondent à trois situations. Si vous démarrez, une
+                <strong>carte de visite numérique</strong> et une fiche Google suffisent souvent pour être trouvé et
+                contacté. Si vous voulez présenter votre activité en détail ou vendre en ligne, un
+                <strong>site vitrine</strong> ou une boutique e-commerce prend le relais. Si vous avez déjà un site qui
+                ne vous apporte rien, une refonte ou quelques améliorations ciblées suffisent parfois à le rendre utile.
+            </p>
+            <p class="text-base text-left text-base-content/60 leading-relaxed max-w-xl mx-auto mb-10">
+                Les restaurants, snacks et cafés ont une offre à part&nbsp;: un site pensé pour la HoReCa et un menu
+                digital consultable par QR code.
+            </p>
+            <p class="text-base text-left text-base-content/60 leading-relaxed max-w-xl mx-auto mb-10">
+                Vous ne savez pas encore ce qu'il vous faut&nbsp;? Décrivez votre activité, je vous dirai par où
+                commencer.
             </p>
 
             <a href="{{ path('app_contact') }}" class="btn btn-primary btn-lg">
@@ -41,16 +62,6 @@
             </a>
 
         </div>
-    </section>
-
-    <section class="border border-primary p-8 my-4 flex flex-col">
-        <h2 class="card-title text-base font-semibold"> Pas encore prêt pour un site ?</h2>
-        <p>
-            Créez votre carte de visite numérique : coordonnées, QR code, lien à partager. Sans compte ni abonnement.
-            <br /><a href="https://cartes.jphiweb.be"  class="text-sm link link-hover font-medium text-primary inline-flex items-center gap-1 mt-auto">
-                Créer ma carte gratuite
-            </a>
-        </p>
     </section>
 
     {# ── Fiches services ──────────────────────────────────────────────────────── #}
@@ -66,6 +77,16 @@
                 </div>
             {% endif %}
         </div>
+    </section>
+
+    <section class="border border-primary p-8 my-4 flex flex-col gap-2">
+        <p class="card-title text-base font-semibold">Pas encore prêt pour un site&nbsp;?</p>
+        <p>
+            Créez gratuitement votre carte de visite numérique&nbsp;: coordonnées, QR code et lien à partager. Sans compte ni abonnement, et vous recevez les fichiers pour l'héberger vous-même.
+        </p>
+        <a href="https://cartes.jphiweb.be" class="self-start text-sm link link-hover font-medium text-primary inline-flex items-center gap-1">
+            Créer ma carte gratuite
+        </a>
     </section>
 
     {# ── CTA final ─────────────────────────────────────────────────────────────── #}
