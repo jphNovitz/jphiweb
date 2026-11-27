@@ -69,13 +69,13 @@ module.exports = {
     daisyui: {
         themes: [
             {
-                corporate: {
-                    ...require("daisyui/src/theming/themes")["corporate"],
-                    primary: "#1732AB",
-                },
+                // corporate: {
+                //     ...require("daisyui/src/theming/themes")["corporate"],
+                //     primary: "#1732AB",
+                // },
             },
             // 'corporate',
-            'dracula'],
-        darkTheme: "dracula",
+            'winter', 'night'],
+        darkTheme: "night",
     }
 }
