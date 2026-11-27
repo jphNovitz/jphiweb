@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\ORM\Mapping\Table;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -24,12 +25,15 @@ class Blog
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\Length(max: 255)]
     private ?string $title = null;
 
     #[ORM\Column(type: 'string', length: 65, nullable: true)]
+    #[Assert\Length(max: 65)]
     private ?string $seoTitle = null;
 
     #[ORM\Column(type: 'string', length: 65, nullable: true)]
+    #[Assert\Length(max: 65)]
     private ?string $slugTitle = null;
 
     #[ORM\Column(type: Types::TEXT)]
@@ -39,22 +43,27 @@ class Blog
     private ?bool $pin = false;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $image = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $imageAlt = null;
 
     #[ORM\Column]
     private ?bool $published = false;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $summary = null;
 
     #[ORM\Column(length: 160, nullable: true)]
+    #[Assert\Length(max: 160)]
     private ?string $seoSummary = null;
 
     #[ORM\Column(length: 255, unique: true)]
     #[Gedmo\Slug(fields: ['slugTitle'])]
+    #[Assert\Length(max: 255)]
     private ?string $slug = null;
 
     #[ORM\ManyToOne(inversedBy: 'articles')]

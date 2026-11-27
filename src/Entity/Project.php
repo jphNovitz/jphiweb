@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 #[ORM\Entity(repositoryClass: ProjectRepository::class)]
@@ -21,30 +22,38 @@ class Project
     private ?int $id = null;
 
     #[ORM\Column(type: 'string', length: 255)]
+    #[Assert\Length(max: 255)]
     private string $title;
     #[ORM\Column(type: 'string', length: 65, nullable: true)]
+    #[Assert\Length(max: 65)]
     private ?string $seoTitle = null;
 
     #[ORM\Column(length: 255, unique: true)]
     #[Gedmo\Slug(fields: ['slugTitle'], updatable: true, unique: true)]
+    #[Assert\Length(max: 255)]
     private ?string $slug = null;
 
     #[ORM\Column(type: 'string', length: 65, nullable: true)]
+    #[Assert\Length(max: 65)]
     private ?string $slugTitle = null;
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $header = null;
     #[ORM\Column(length: 160, nullable: true)]
+    #[Assert\Length(max: 160)]
     private ?string $seoSummary = null;
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $description = null;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $image = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $imageAlt = null;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $link = null;
 
     #[ORM\Column]

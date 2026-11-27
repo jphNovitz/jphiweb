@@ -68,9 +68,11 @@ class Work
 
     #[ORM\Column(length: 128, unique: true)]
     #[Gedmo\Slug(fields: ['slugTitle'])]
+    #[Assert\Length(max: 128)]
     private ?string $slug = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $image = null;
 
     
@@ -81,6 +83,7 @@ class Work
     private ?bool $front = false;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $demoUrl = null;
 
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]

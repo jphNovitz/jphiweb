@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
@@ -21,12 +22,15 @@ class Topic
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\Length(max: 255)]
     private ?string $title = null;
 
     #[ORM\Column(type: 'string', length: 65, nullable: true)]
+    #[Assert\Length(max: 65)]
     private ?string $seoTitle = null;
 
     #[ORM\Column(type: 'string', length: 65, nullable: true)]
+    #[Assert\Length(max: 65)]
     private ?string $slugTitle = null;
 
     /**
@@ -36,18 +40,22 @@ class Topic
     private Collection $articles;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $image = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $imageAlt = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $content = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
     private ?string $summary = null;
 
     #[ORM\Column(length: 160, nullable: true)]
+    #[Assert\Length(max: 160)]
     private ?string $seoSummary = null;
 
     #[ORM\Column]
@@ -55,6 +63,7 @@ class Topic
 
     #[ORM\Column(length: 255, unique: true)]
     #[Gedmo\Slug(fields: ['slugTitle'])]
+    #[Assert\Length(max: 255)]
     private ?string $slug = null;
 
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'childrenTopics')]

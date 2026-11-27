@@ -36,11 +36,15 @@ class ProjectCrudController extends AbstractCrudController
             TextField::new('seoTitle')
                 ->setColumns('20')
                 ->setLabel(new TranslatableMessage('SEO Title'))
-                ->setHelp('Max 65 caractères')
+                ->setHelp('65 caractères maximum')
                 ->setFormTypeOption('attr', ['maxlength' => 65]),
-            TextField::new('slugTitle')->setColumns('20')->setLabel(new TranslatableMessage('Slug Title')),
+            TextField::new('slugTitle')->setColumns('20')->setLabel(new TranslatableMessage('Slug Title'))
+                ->setHelp('65 caractères maximum')
+                ->setFormTypeOption('attr', ['maxlength' => 65]),
             TextField::new('seoSummary', new TranslatableMessage('Meta Description'))->setColumns(12)
-                ->setMaxLength(160),
+                ->setMaxLength(160)
+                ->setHelp('160 caractères maximum')
+                ->setFormTypeOption('attr', ['maxlength' => 160]),
             TextField::new('header')->setColumns('20'),
             TextField::new('link'),
             BooleanField::new('published', new TranslatableMessage('Published')),
