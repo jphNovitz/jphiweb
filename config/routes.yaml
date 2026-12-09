@@ -181,6 +181,13 @@ redirect_referencement_local_:
   defaults:
     path: /services/creation/carte-de-visite-numerique
     permanent: true
+
+redirect_referencement_cse_:
+  path: /services/evolution/referencement-local-court-saint-etienne
+  controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+  defaults:
+    path: /services/creation/carte-de-visite-numerique
+    permanent: true
 #
 #redirect_referencement_local_ancien:
 #  path: /services/evolution/referencement-local-court-saint-etienne
