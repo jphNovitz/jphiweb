@@ -127,4 +127,13 @@
     ul {
         @apply text-base list-inside list-disc pl-5 space-y-2;
     }
+
+    ol {
+        @apply text-base list-inside list-decimal pl-5 mb-6 leading-loose space-y-2;
+    }
+
+    /* Le fil d'Ariane utilise aussi un <ol> : pas de numéros */
+    .breadcrumbs ol {
+        @apply list-none pl-0 mb-0 space-y-0;
+    }
 }
