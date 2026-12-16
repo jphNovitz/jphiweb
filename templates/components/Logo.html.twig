@@ -1,3 +1,14 @@
-<div {{ attributes.defaults({ class: 'w-36 h-16 bg-contain bg-no-repeat bg-center bg-logo-light dark:bg-logo-dark'}) }}>
+{#<div {{ attributes.defaults({ class: 'w-36 h-16 bg-contain bg-no-repeat bg-center bg-logo-light dark:bg-logo-dark'}) }}>#}
 
-</div>
+{#</div>#}
+<img src="{{ asset('styles/images/logo_jphiweb_light_27.svg') }}"
+     alt="Jphiweb"
+     width="679"
+     height="161"
+     class="w-48 h-auto  dark:hidden">
+
+<img src="{{ asset('styles/images/logo_jphiweb_dark_27.svg') }}"
+     alt="Jphiweb"
+     width="679"
+     height="161"
+     class="w-48 h-auto hidden dark:block">

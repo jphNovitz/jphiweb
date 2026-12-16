@@ -1,57 +1,133 @@
-<div class="w-full bg-gradient from-bg-base-100 to-base-40 backdrop-blur-lg fixed top-0 left-0 z-50 ">
-    <div class="navbar max-w-7xl m-auto">
-        <div class="navbar-start">
-            <div class="dropdown">
-                <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-                    <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="20"
-                            height="20"
-                            class="h-5 w-5"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor">
-                        <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M4 6h16M4 12h8m-8 6h16"/>
-                    </svg>
-                </div>
-                <ul
-                        tabindex="0"
-                        class="menu menu-sm dropdown-content rounded-box z-[1] w-screen h-96 mt-3 w-52 p-2 shadow bg-base-300">
-                    <li class="">
-                        <a class="{% if (app.current_route == 'app_home') %} link link-primary {% endif %}"
-                           href="{{ path('app_home') }}">Accueil</a>
-                    </li>
-                    <li class="{% if (app.current_route == 'app_work_index') %} link link-primary {% endif %}">
-                        <a class="" href="{{ path('app_work_index') }}">Services</a></li>
-                    <li class="{% if (app.current_route == 'app_project_list') %} link link-primary {% endif %}">
-                        <a class="" href="{{ path('app_project_list') }}">Réalisations</a></li>
-                    <li class="{% if (app.current_route == 'app_contact') %} link link-primary {% endif %}">
-                        <a class="" href="{{ path('app_contact') }}">Contact</a></li>
-                </ul>
-            </div>
-            <twig:Logo class="w-16"/>
-            
-        </div>
-        <div class="navbar-center hidden lg:flex">
-            <ul class="menu menu-horizontal mb-0">
-                <li class="p-2">
-                    <a class="{% if (app.current_route == 'app_home') %} link link-primary {% endif %}"
-                       href="{{ path('app_home') }}">Accueil</a>
+{# <div class="w-full bg-gradient from-bg-base-100 to-base-40 backdrop-blur-lg fixed top-0 left-0 z-50 "> #}
+{#    <div class="navbar max-w-7xl m-auto"> #}
+{#        <div class="navbar-start"> #}
+{#            <div class="dropdown"> #}
+{#                <div tabindex="0" role="button" class="btn btn-ghost lg:hidden"> #}
+{#                    <svg #}
+{#                            xmlns="http://www.w3.org/2000/svg" #}
+{#                            width="20" #}
+{#                            height="20" #}
+{#                            class="h-5 w-5" #}
+{#                            fill="none" #}
+{#                            viewBox="0 0 24 24" #}
+{#                            stroke="currentColor"> #}
+{#                        <path #}
+{#                                stroke-linecap="round" #}
+{#                                stroke-linejoin="round" #}
+{#                                stroke-width="2" #}
+{#                                d="M4 6h16M4 12h8m-8 6h16"/> #}
+{#                    </svg> #}
+{#                </div> #}
+{#                <ul #}
+{#                        tabindex="0" #}
+{#                        class="menu menu-sm dropdown-content rounded-box z-[1] w-screen  mt-3 w-52 p-2 shadow bg-base-300"> #}
+{#                    <li class=""> #}
+{#                        <a class="{% if (app.current_route == 'app_home') %} link link-primary {% endif %}" #}
+{#                           href="{{ path('app_home') }}">Accueil</a> #}
+{#                    </li> #}
+{#                    <li class="{% if (app.current_route == 'app_work_index') %} link link-primary {% endif %}"> #}
+{#                        <a class="" href="{{ path('app_work_index') }}">Services</a></li> #}
+{#                    <li class="{% if (app.current_route == 'app_project_list') %} link link-primary {% endif %}"> #}
+{#                        <a class="" href="{{ path('app_project_list') }}">Réalisations</a></li> #}
+{#                    <li class="{% if (app.current_route == 'app_contact') %} link link-primary {% endif %}"> #}
+{#                        <a class="" href="{{ path('app_contact') }}">Contact</a></li> #}
+{#                </ul> #}
+{#            </div> #}
+{#            <twig:Logo class="w-16"/> #}
+{#            #}
+{#        </div> #}
+{#        <div class="navbar-center hidden lg:flex"> #}
+{#            <ul class="menu menu-horizontal mb-0"> #}
+{#                <li class="p-2"> #}
+{#                    <a class="{% if (app.current_route == 'app_home') %} link link-primary {% endif %}" #}
+{#                       href="{{ path('app_home') }}">Accueil</a> #}
+{#                </li> #}
+{#                <li class="{% if (app.current_route == 'app_work_index') %} link link-primary {% endif %}"><a #}
+{#                            class="" href="{{ path('app_work_index') }}">Services</a></li> #}
+{#                <li class="{% if (app.current_route == 'app_project_list') %} link link-primary {% endif %}"> #}
+{#                    <a class="" href="{{ path('app_project_list') }}">Réalisations</a></li> #}
+{#                <li class="{% if (app.current_route == 'app_contact') %} link link-primary {% endif %}"><a #}
+{#                            class="" href="{{ path('app_contact') }}">Contact</a></li> #}
+{#            </ul> #}
+{#        </div> #}
+{#        <div class="navbar-end"> #}
+{#            #}{# <a class="btn" href="{{ path('app_contact') }}">Contact</a> #}
+{#        </div> #}
+{#    </div> #}
+{# </div> #}
+
+{% set links = {
+    'app_home': 'Accueil',
+    'app_work_index': 'Services',
+    'app_project_list': 'Réalisations',
+    'app_contact': 'Contact'
+} %}
+
+<header class="sticky top-0 z-50 w-full
+               bg-base-100/85 backdrop-blur-lg">
+
+    <nav class="navbar relative max-w-7xl mx-auto
+            flex justify-between px-4 sm:px-6"
+         aria-label="Navigation principale">
+
+        {# Logo #}
+        <a href="{{ path('app_home') }}"
+           class="shrink-0">
+            <twig:Logo class="w-36 sm:w-44 lg:w-48"/>
+        </a>
+
+        {# Navigation desktop #}
+        <ul class="hidden lg:flex menu menu-horizontal gap-2">
+            {% for route, label in links %}
+                <li>
+                    <a href="{{ path(route) }}"
+                       class="{{ app.current_route == route ? 'text-primary font-semibold' : '' }}"
+                            {% if app.current_route == route %}
+                        aria-current="page"
+                            {% endif %}>
+                        {{ label }}
+                    </a>
                 </li>
-                <li class="{% if (app.current_route == 'app_work_index') %} link link-primary {% endif %}"><a
-                            class="" href="{{ path('app_work_index') }}">Services</a></li>
-                <li class="{% if (app.current_route == 'app_project_list') %} link link-primary {% endif %}">
-                    <a class="" href="{{ path('app_project_list') }}">Réalisations</a></li>
-                <li class="{% if (app.current_route == 'app_contact') %} link link-primary {% endif %}"><a
-                            class="" href="{{ path('app_contact') }}">Contact</a></li>
+            {% endfor %}
+        </ul>
+
+        {# Navigation mobile #}
+        <details class="dropdown static lg:hidden">
+            <summary class="btn btn-ghost"
+                     aria-label="Menu de navigation">
+                <svg
+                        xmlns="http://www.w3.org/2000/svg"
+{#                        width="20"#}
+{#                        height="20"#}
+                        class="h-8 w-8 -scale-x-100"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor">
+                    <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M4 6h16M4 12h8m-8 6h16"/>
+                </svg>
+            </summary>
+
+            <ul class="menu dropdown-content [&>li]:!m-0
+               inset-x-0 top-full w-full
+               bg-base-100 border-t border-base-300
+               shadow-lg p-2 z-50 content-center">
+                {% for route, label in links %}
+                    <li>
+                        <a href="{{ path(route) }}"
+                           class="min-h-11 {{ app.current_route == route ? 'text-primary font-semibold' : '' }}"
+                                {% if app.current_route == route %}
+                            aria-current="page"
+                                {% endif %}>
+                            {{ label }}
+                        </a>
+                    </li>
+                {% endfor %}
             </ul>
-        </div>
-        <div class="navbar-end">
-            {# <a class="btn" href="{{ path('app_contact') }}">Contact</a> #}
-        </div>
-    </div>
-</div>
+        </details>
+
+    </nav>
+</header>
