@@ -3,13 +3,17 @@
 namespace App\Service\Twig;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\Service\ResetInterface;
 use Twig\Attribute\AsTwigFunction;
 
 /**
  * Reads the intrinsic size of a public image, so that <img> tags can declare
  * width and height and the browser reserves the space before loading (no CLS).
+ *
+ * The cache is emptied after each request (FrankenPHP worker mode), so that an
+ * image replaced through the admin gets its new size.
  */
-class ImageSize
+class ImageSize implements ResetInterface
 {
     /** @var array<string, array{width: int, height: int}|null> */
     private array $sizes = [];
@@ -35,5 +39,10 @@ class ImageSize
         }
 
         return $this->sizes[$path];
+    }
+
+    public function reset(): void
+    {
+        $this->sizes = [];
     }
 }

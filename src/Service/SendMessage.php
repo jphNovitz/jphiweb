@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Contract\SendMessageInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\Exception\TransportException;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
@@ -11,8 +12,13 @@ use Symfony\Component\Mime\Email;
 
 class SendMessage implements SendMessageInterface
 {
-    public function __construct(private MailerInterface $mailer)
-    {
+    public function __construct(
+        private MailerInterface $mailer,
+        #[Autowire(env: 'MAIL_FROM')]
+        private string $mailFrom,
+        #[Autowire(env: 'MAIL_TO')]
+        private string $mailTo,
+    ) {
     }
 
     /**
@@ -24,8 +30,8 @@ class SendMessage implements SendMessageInterface
 
         try {
             $mail = (new Email())
-                ->from($_ENV['MAIL_FROM'])
-                ->to($_ENV['MAIL_TO'])
+                ->from($this->mailFrom)
+                ->to($this->mailTo)
                 //->cc('cc@example.com')
                 //->bcc('bcc@example.com')
                 ->priority(Email::PRIORITY_HIGH)
