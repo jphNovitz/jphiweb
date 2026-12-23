@@ -22,4 +22,7 @@ return [
     '@symfony/stimulus-bundle' => [
         'path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js',
     ],
+    'daisyui' => [
+        'version' => '5.8.3',
+    ],
 ];

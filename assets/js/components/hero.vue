@@ -32,7 +32,7 @@
             <a v-for="item in navigation" :key="item.name" :href="item.href" class="font-semibold text-gray-900 hover:text-gray-900">{{ item.name }}</a>
           </div>
           <div class="hidden lg:flex lg:min-w-0 lg:flex-1 lg:justify-end">
-            <!-- <a href="#" class="inline-block rounded-lg px-3 py-1.5 text-sm font-semibold leading-6 text-gray-900 shadow-sm ring-1 ring-gray-900/10 hover:ring-gray-900/20">Log in</a> -->
+            <!-- <a href="#" class="inline-block rounded-lg px-3 py-1.5 text-sm font-semibold leading-6 text-gray-900 shadow-xs ring-1 ring-gray-900/10 hover:ring-gray-900/20">Log in</a> -->
           </div>
         </nav>
         <Dialog as="div" @close="mobileMenuOpen = false" :open="mobileMenuOpen">
@@ -82,7 +82,7 @@
               <h1 class="text-4xl font-bold tracking-tight sm:text-center sm:text-6xl">Création de Site Internet</h1>
               <p class="mt-6 text-lg leading-8 text-gray-800 sm:text-center">Un site internet te permet d'être présent sur le web, dans les recherches Google.  Cela t'apporte plus de clients.</p>
               <div class="mt-8 flex gap-x-4 sm:justify-center">
-                <a href="#message-form" class="inline-block items-center rounded-lg bg-indigo-600 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-sm ring-1 ring-indigo-600 hover:bg-indigo-700 hover:ring-indigo-700">
+                <a href="#message-form" class="inline-block items-center rounded-lg bg-indigo-600 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-xs ring-1 ring-indigo-600 hover:bg-indigo-700 hover:ring-indigo-700">
                   <EnvelopeIcon class="inline w-6" /> Ecrivez moi  
                   <span class="inline text-indigo-200" aria-hidden="true">&rarr;</span>
                 </a>

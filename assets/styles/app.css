@@ -1,8 +1,81 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@daisyui themes;
-@plugin "daisyui";
+/*
+ * Tailwind CSS v4 : la configuration se fait ici, tailwind.config.js n'est plus lu.
+ * Détection automatique coupée : on scanne les mêmes dossiers qu'avant, jamais
+ * assets/vendor/ (téléchargements de l'importmap).
+ */
+@import "tailwindcss" source(none);
+@source "../*.js";
+@source "../controllers/**/*.js";
+@source "../js/**/*.{js,vue}";
+@source "../../templates/**/*.html.twig";
+
+@plugin "@tailwindcss/typography";
+
+/* daisyUI 5, téléchargé par l'importmap (bin/console importmap:install) */
+@plugin "../vendor/daisyui/daisyui.index.js" {
+    themes: winter --default, night --prefersdark;
+}
+
+@theme {
+    /* Pile de polices de Tailwind v3 (la v4.3 a changé la sienne) */
+    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-lato: "Lato", sans-serif;
+    --font-kalam: "Kalam", sans-serif;
+}
+
+@utility bg-hero { background-image: linear-gradient(rgba(248, 250, 252, .8), rgba(248, 250, 252, 0.6), rgba(248, 250, 252, 1)); }
+@utility bg-hero-laptop { background-image: url('../images/hero/hero_laptop_jphiweb.webp'); }
+@utility bg-hero-laptop-vertical { background-image: url('../images/hero/hero_laptop_vertical_jphiweb.webp'); }
+@utility bg-base_share { background-image: url('../images/jphiweb_facebook_image.webp'); }
+@utility bg-hero-mobile { background-image: url('../images/st-antoine-sart-messire-guillaume.webp'); }
+@utility bg-hero-md { background-image: url('../images/st-antoine-sart-messire-guillaume.webp'); }
+@utility bg-logo-light { background-image: url('../images/logo/logo-jphiweb-light.webp'); }
+@utility bg-logo-dark { background-image: url('../images/logo/logo-jphiweb-dark-pink.webp'); }
+@utility bg-index-think { background-image: url('../images/home/think_jphiweb_be.webp'); }
+@utility bg-index-think-dark { background-image: url('../images/home/think_jphiweb_be_white.png'); }
+
+@utility transition-height {
+    transition-property: height;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
+@utility transition-spacing {
+    transition-property: margin, padding;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
+
+/*
+ * Comportements de Tailwind v3 conservés (guide de migration v4) :
+ * bordure grise par défaut, placeholder gris, curseur main sur les boutons,
+ * fond des champs de formulaire.
+ */
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--color-gray-400);
+    }
+
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+
+    /* La v4 rend les champs transparents ; la v3 laissait le fond du navigateur */
+    input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="image"])),
+    textarea,
+    select {
+        background-color: Field;
+    }
+}
 
 @font-face {
     font-family: "Lato";
@@ -93,7 +166,8 @@
     div, article {
         @apply text-pretty;
     }
-    div a, article a{
+    /* Liens soulignés dans le contenu, sauf les boutons daisyUI */
+    div a:not(.btn), article a:not(.btn) {
         @apply link;
     }
     p {
@@ -105,7 +179,7 @@
     }
 
     ul, ul li {
-        @apply text-base mb-6 leading-loose space-y-4;
+        @apply text-base mb-6 leading-loose;
     }
 
     h1 {
@@ -125,15 +199,43 @@
     }
 
     ul {
-        @apply text-base list-inside list-disc pl-5 space-y-2;
+        @apply text-base list-inside list-disc pl-5;
     }
 
     ol {
-        @apply text-base list-inside list-decimal pl-5 mb-6 leading-loose space-y-2;
+        @apply text-base list-inside list-decimal pl-5 mb-6 leading-loose;
+    }
+
+    /*
+     * Espacement des listes comme space-y-* en Tailwind v3 : marge au-dessus de
+     * chaque enfant sauf le premier, et marge du bas annulée. La v4 fait l'inverse
+     * (marge en dessous, sauf le dernier), ce qui changeait le rythme des articles.
+     */
+    ul li > :not([hidden]) ~ :not([hidden]) {
+        margin-top: calc(var(--spacing) * 4);
+        margin-bottom: 0;
+    }
+
+    ul > :not([hidden]) ~ :not([hidden]),
+    ol > :not([hidden]) ~ :not([hidden]) {
+        margin-top: calc(var(--spacing) * 2);
+        margin-bottom: 0;
+    }
+
+    /*
+     * daisyUI 5 met un fond aux liens aria-current="page" des menus, pas la v4.
+     * On garde l'attribut (accessibilité) et l'aspect actuel : texte primaire, sans fond.
+     */
+    .menu li > [aria-current="page"]:not(:active) {
+        --menu-active-bg: transparent;
     }
 
     /* Le fil d'Ariane utilise aussi un <ol> : pas de numéros */
     .breadcrumbs ol {
-        @apply list-none pl-0 mb-0 space-y-0;
+        @apply list-none pl-0 mb-0;
+    }
+
+    .breadcrumbs ol > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0;
     }
 }
