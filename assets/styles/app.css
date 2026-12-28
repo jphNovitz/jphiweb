@@ -238,4 +238,14 @@
     .breadcrumbs ol > :not([hidden]) ~ :not([hidden]) {
         margin-top: 0;
     }
+
+    /* Les menus daisyUI sont des <ul> : sans l'espacement des listes de contenu */
+    .menu > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0;
+    }
+
+    .menu,
+    .menu > li {
+        margin-bottom: 0;
+    }
 }
