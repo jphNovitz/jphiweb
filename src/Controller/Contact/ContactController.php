@@ -28,7 +28,8 @@ class ContactController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $datas = $form->getData();
 //            $datas->getText();
-            $score = $recaptcha3Validator->getLastResponse()->getScore();
+            // No response when reCAPTCHA is disabled (RECAPTCHA3_ENABLED=0)
+            $score = $recaptcha3Validator->getLastResponse()?->getScore();
             $message = new Message();
             $message->setName($datas->getName());
 //            $message->setPhone($datas->getPhone());

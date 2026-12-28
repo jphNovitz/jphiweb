@@ -6,16 +6,12 @@ use Twig\Environment as BaseEnvironment;
 
 class Environment extends BaseEnvironment
 {
-    private $presetGlobals = ['ea'];
-
-    public function setPresetGlobals(array $names)
-    {
-        $this->presetGlobals = $names;
-    }
+    // Fixed list: no setter, so nothing leaks between requests in worker mode
+    private const PRESET_GLOBALS = ['ea'];
 
     public function addGlobal(string $name, $value): void
     {
-        $presetGlobals = $this->presetGlobals;
+        $presetGlobals = self::PRESET_GLOBALS;
 
         if (in_array($name, $presetGlobals)) {
             $ref = (new \ReflectionObject($this))->getParentClass();

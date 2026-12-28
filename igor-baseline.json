@@ -1,0 +1,12 @@
+{
+  "files": {
+    "src/Controller/Admin/DashboardController.php": [
+      {
+        "rule_id": "DetectSingletonMutation",
+        "message": "Mutation detected on a local reference to a shared service ($adminUrlGenerator). Risk of State Leak in a worker.",
+        "line": 33,
+        "reason": "False positive: EasyAdmin registers AdminUrlGenerator with share(false), so each container get() returns a new instance (pattern from the EasyAdmin docs)."
+      }
+    ]
+  }
+}
