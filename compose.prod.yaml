@@ -1,0 +1,86 @@
+---
+# Production on the VPS, behind the shared Caddy (network "proxy"), same method as the other projects:
+# secrets in .env.docker.local (server only, model: .env.docker.example), read by Compose with --env-file.
+#
+#   export COMPOSE_FILE=compose.yaml:compose.prod.yaml
+#   docker compose --env-file .env.docker.local build --pull --no-cache php
+#   docker compose --env-file .env.docker.local up -d --wait
+#
+# With --env-file, Compose does not read .env: every value below comes from .env.docker.local,
+# and ${VAR:?} stops Compose when a required value is missing or empty.
+
+name: pixelservices
+
+x-symfony-env: &symfony-env
+  DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+  APP_SECRET: ${APP_SECRET:?Set APP_SECRET}
+  MAILER_DSN: ${MAILER_DSN:?Set MAILER_DSN}
+  MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM}
+  MAIL_TO: ${MAIL_TO:?Set MAIL_TO}
+  ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL}
+  ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:?Set ADMIN_PASSWORD_HASH}
+  RECAPTCHA3_KEY: ${RECAPTCHA3_KEY:?Set RECAPTCHA3_KEY}
+  RECAPTCHA3_SECRET: ${RECAPTCHA3_SECRET:?Set RECAPTCHA3_SECRET}
+  CONTACT_PHONE: ${CONTACT_PHONE:-}
+  DEFAULT_URI: https://jphiweb.be
+
+services:
+  php:
+    image: pixelservices-app-php-prod
+    build:
+      context: .
+      target: frankenphp_prod
+    # Ports 80 and 443 belong to the shared Caddy, which handles HTTPS
+    ports: !reset []
+    environment:
+      <<: *symfony-env
+      # Plain HTTP on any host name: the shared Caddy sends the requests here
+      SERVER_NAME: ":80"
+      # Trust X-Forwarded-Proto from the shared Caddy, in Symfony and in Caddy
+      # (https://frankenphp.dev/docs/production/), or URLs would come out as http://
+      SYMFONY_TRUSTED_PROXIES: private_ranges
+      CADDY_GLOBAL_OPTIONS: |
+        servers {
+          trusted_proxies static private_ranges
+        }
+      # Memory and threads: set from "free -h" and "nproc" on the VPS,
+      # with max_threads x memory_limit below the available memory
+      # FRANKENPHP_CONFIG: "max_threads 8"
+      # FRANKENPHP_WORKER_CONFIG: "num 4"
+      # Restart each worker after this many requests if a memory leak shows up
+      # FRANKENPHP_LOOP_MAX: 500
+    volumes:
+      # Folders written by the admin (EasyAdmin ImageField upload dirs)
+      - images_blog:/app/public/images/blog
+      - images_topic:/app/public/images/topic
+      - images_projets:/app/public/images/projets
+      - images_work:/app/public/images/work
+    networks:
+      default: {}
+      proxy:
+        # Compose also adds the "php" alias: the shared Caddy must target this unique name
+        aliases: [pixel-php]
+
+  messenger:
+    image: pixelservices-app-php-prod
+    build:
+      context: .
+      target: frankenphp_prod
+    command: ["php", "bin/console", "messenger:consume", "async", "--time-limit=3600", "--memory-limit=128M"]
+    restart: unless-stopped
+    # The image healthcheck queries Caddy, which this service does not run
+    healthcheck:
+      disable: true
+    environment:
+      <<: *symfony-env
+
+volumes:
+  images_blog:
+  images_topic:
+  images_projets:
+  images_work:
+
+networks:
+  proxy:
+    external: true
+    name: proxy

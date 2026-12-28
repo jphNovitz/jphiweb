@@ -126,6 +126,8 @@ RUN <<-EOF
 	if [ -f importmap.php ]; then
 		php bin/console tailwind:build --minify
 		php bin/console asset-map:compile
+		# The Tailwind binary (about 100 MB) is only needed to build the CSS, now in public/assets
+		find var/tailwind -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
 	fi
 	chmod +x bin/console
 	chmod -R g=u var
