@@ -23,6 +23,25 @@
     --font-kalam: "Kalam", sans-serif;
 }
 
+/*
+ * Tailles de daisyUI 4, plus confortables au doigt (48 px recommandés par Google)
+ * et plus lisibles : boutons et champs de 3rem, grands boutons de 4rem, cartes
+ * en 1rem avec 2rem de marge. Hors couche (@layer) pour passer avant daisyUI 5.
+ */
+:root {
+    --size-field: 0.3rem;
+}
+
+.card {
+    --card-p: 2rem;
+    --card-fs: 1rem;
+}
+
+.btn-lg {
+    --size: 4rem;
+    --btn-p: 1.5rem;
+}
+
 @utility bg-hero { background-image: linear-gradient(rgba(248, 250, 252, .8), rgba(248, 250, 252, 0.6), rgba(248, 250, 252, 1)); }
 @utility bg-hero-laptop { background-image: url('../images/hero/hero_laptop_jphiweb.webp'); }
 @utility bg-hero-laptop-vertical { background-image: url('../images/hero/hero_laptop_vertical_jphiweb.webp'); }
