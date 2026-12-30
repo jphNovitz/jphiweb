@@ -7,6 +7,7 @@ Le site tourne sur le VPS dans un conteneur FrankenPHP, derrière le Caddy du VP
 | `compose.yaml` + `compose.prod.yaml` | services `php` et `messenger`, volumes d'images, réseau `proxy` |
 | `.env.docker.local` | secrets, sur le VPS seulement, lus par Compose avec `--env-file` (modèle : `.env.docker.example`) |
 | `deploy.sh` | déploiement courant et retour arrière |
+| `backup-images.sh` + `.env.backup.local` | sauvegarde nocturne des images vers OVH Object Storage (modèle des clés : `.env.backup.example`) |
 
 Les secrets suivent la même méthode que les autres projets (gai_carabiniers) et que la doc de [Symfony Docker](https://github.com/dunglas/symfony-docker/blob/main/docs/production.md) : Compose les lit dans `.env.docker.local` grâce à [`--env-file`](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/), et `compose.prod.yaml` les injecte avec `${VAR:?Set VAR}`. Une valeur obligatoire absente ou vide arrête Compose avec son nom. Avec `--env-file`, Compose ne lit pas le `.env` du projet.
 
@@ -106,25 +107,63 @@ Pas de `docker image prune` ni de `docker system prune` global : le VPS héberge
 
 ## Sauvegarde des images
 
-Les images envoyées par l'admin vivent dans quatre volumes Docker (`pixelservices_images_blog`, `_topic`, `_projets`, `_work` : le nom du projet est fixé par `name:` dans `compose.prod.yaml`). `docker compose down` les garde. **`docker compose down -v` les efface.**
+Les images envoyées par l'admin vivent dans quatre volumes Docker (`pixelservices_images_blog`, `_topic`, `_projets`, `_work` : le nom du projet est fixé par `name:` dans `compose.prod.yaml`). `docker compose down` les garde. **`docker compose down -v` les efface.** La base est sauvegardée par OVH, pas les images : `backup-images.sh` en envoie chaque nuit une archive vers OVH Object Storage, dans une autre région que le VPS.
 
-Sauvegarde :
+| Élément | Valeur |
+|---|---|
+| Bucket | `vps-jphiweb-sauvegardes`, région RBX (Roubaix), classe Standard 1-AZ, privé |
+| Utilisateur S3 | `vps-jphiweb-sauvegarde` (projet Public Cloud OVH) |
+| Archives | `images/images-AAAA-MM-JJ-HHMM.tar.gz`, gardées 30 jours (`BACKUP_KEEP_DAYS`) |
+| Outil | image Docker officielle de [rclone](https://rclone.org/s3/#ovhcloud), version figée dans le script |
+
+Le script lit les volumes en lecture seule (le site reste en ligne), vérifie l'archive avant l'envoi et ne supprime les anciennes archives qu'après un envoi réussi.
+
+### Mise en place
+
+1. Créer le fichier des clés, puis y ajouter la clé d'accès et la clé secrète de l'utilisateur S3, **sans guillemets** :
+   ```bash
+   install -m 600 .env.backup.example .env.backup.local
+   nano .env.backup.local
+   ```
+2. Premier lancement à la main :
+   ```bash
+   ./backup-images.sh
+   ```
+3. Tâche planifiée, chaque nuit à 3 h 15 (`crontab -e`) :
+   ```
+   15 3 * * * /srv/sites/jphiweb/backup-images.sh >> $HOME/backup-images.log 2>&1
+   ```
+
+Commandes rclone à la main (lister, télécharger), depuis le dossier du dépôt :
+
+```bash
+mkdir -p ~/restauration
+R="docker run --rm --env-file .env.backup.local -v $HOME/restauration:/data rclone/rclone:1.76.1"
+$R -q ls ovh:vps-jphiweb-sauvegardes/images
+```
+
+### Restauration
+
+1. Télécharger une archive (la liste est donnée par la commande ci-dessus) :
+   ```bash
+   $R -q copy ovh:vps-jphiweb-sauvegardes/images/images-AAAA-MM-JJ-HHMM.tar.gz /data
+   ```
+2. La remettre dans les volumes :
+   ```bash
+   docker compose --env-file .env.docker.local exec -T -u root php tar xzf - -C /app/public/images < ~/restauration/images-AAAA-MM-JJ-HHMM.tar.gz
+   docker compose --env-file .env.docker.local exec -u root php chown -R www-data:www-data /app/public/images/blog /app/public/images/topic /app/public/images/projets /app/public/images/work
+   ```
+
+Sauvegarde ponctuelle sur le VPS, sans Object Storage :
 
 ```bash
 mkdir -p ~/sauvegardes
 docker compose --env-file .env.docker.local exec -T php tar czf - -C /app/public/images blog topic projets work > ~/sauvegardes/images-$(date +%F).tar.gz
 ```
 
-Restauration :
-
-```bash
-docker compose --env-file .env.docker.local exec -T -u root php tar xzf - -C /app/public/images < ~/sauvegardes/images-AAAA-MM-JJ.tar.gz
-docker compose --env-file .env.docker.local exec -u root php chown -R www-data:www-data /app/public/images/blog /app/public/images/topic /app/public/images/projets /app/public/images/work
-```
-
 ## Mettre à jour les versions
 
-Les images de base sont figées par version exacte et par empreinte (digest) dans le `Dockerfile` et `compose.override.yaml`. Elles ne se mettent donc pas à jour seules : surveiller les versions de sécurité de FrankenPHP, PHP et Debian.
+Les images de base sont figées par version exacte et par empreinte (digest) dans le `Dockerfile`, `compose.override.yaml` et `backup-images.sh` (rclone). Elles ne se mettent donc pas à jour seules : surveiller les versions de sécurité de FrankenPHP, PHP et Debian.
 
 1. Choisir la nouvelle version, de préférence le dernier correctif de la branche en cours.
 2. Relever son empreinte : `docker buildx imagetools inspect dunglas/frankenphp:<tag>`, ligne `Digest:`.
